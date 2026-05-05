@@ -11,3 +11,7 @@ wheels/
 
 #API Keys
 .env
+
+# DANGEROUS run python file function
+functions/run_python_file.py
+test_run_python_file.py
