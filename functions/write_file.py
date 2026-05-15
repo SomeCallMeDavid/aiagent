@@ -30,7 +30,8 @@ def write_file(working_directory, file_path, content):
             return f'Error: Cannot write "{file_path}" as it is outside the permitted working directory'
         if os.path.isdir(target_file):
             return f'Error: Cannot write to "{file_path}" as it is a directory'
-        os.makedirs(file_path, exist_ok=True)
+        parent_dir = os.path.dirname(target_file)
+        os.makedirs(parent_dir, exist_ok=True)
         with open(target_file, "w") as f:
             f.write(content)
         return f'Successfully wrote to "{target_file}" ({len(content)} characters written)'
